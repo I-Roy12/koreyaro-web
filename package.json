@@ -1,0 +1,40 @@
+{
+  "name": "koreyaro-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "styles:build": "tailwindcss -i ./app/globals.css -o ./public/tailwind.generated.css --minify",
+    "predev": "npm run styles:build",
+    "predev:mobile": "npm run styles:build",
+    "prebuild": "npm run styles:build",
+    "dev": "next dev",
+    "dev:reset": "rm -rf .next && npm run dev",
+    "dev:mobile": "node ./scripts/dev-mobile.mjs",
+    "dev:mobile:reset": "rm -rf .next && npm run dev:mobile",
+    "payments:check": "node ./scripts/payments-env-check.mjs",
+    "payments:check:fix-url": "node ./scripts/payments-env-check.mjs --fix-app-url",
+    "build": "next build",
+    "start": "next start",
+    "test:security": "node --test --experimental-strip-types --experimental-loader ./tests/esm-loader.mjs tests/*.test.ts",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "clsx": "^2.1.1",
+    "next": "15.2.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.1",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.19.0",
+    "eslint-config-next": "15.2.0",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3"
+  }
+}
